@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineDose | Votre dose de cinéma</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="setup-overlay" class="overlay">
+        <div class="setup-content">
+            <h2>CineDose Setup</h2>
+            <p>Importez votre <strong>watchlist.csv</strong> (export Letterboxd)</p>
+            <div class="import-zone">
+                <label for="csv-upload" class="custom-file-upload">📁 Sélectionner le CSV</label>
+                <input type="file" id="csv-upload" accept=".csv" style="display:none">
+            </div>
+            <div class="settings-zone">
+                <label>Fréquence :</label>
+                <select id="frequency-select">
+                    <option value="1">Toutes les 24 heures</option>
+                    <option value="2">Tous les 2 jours</option>
+                </select>
+            </div>
+            <button id="start-btn" disabled>Générer mon programme</button>
+        </div>
+    </div>
+
+    <main id="main-content" class="hidden">
+        <nav>
+            <h1>Personal CineDose</h1>
+            <button id="reset-data">⚙️ Reset</button>
+        </nav>
+        <section class="hero">
+            <div class="film-container">
+                <div class="film-poster-area">
+                    <img id="film-poster" src="" alt="Poster">
+                </div>
+                <div class="film-details">
+                    <p id="timer" class="countdown"></p>
+                    <h2 id="film-title">TITRE</h2>
+                    <p id="film-year" class="year"></p>
+                    <p id="film-plot" class="plot"></p>
+                    <div class="action-buttons">
+                        <button id="streaming-btn" class="btn-streaming">Analyse en cours...</button>
+                        <button id="live-letterboxd" class="btn-letterboxd">⭐ Noter / Sidebar (Live)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

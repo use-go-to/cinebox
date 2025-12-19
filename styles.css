@@ -1,0 +1,195 @@
+:root {
+    --bg: #0a0a0a;
+    --card-bg: #141414;
+    --accent-letterboxd: #00e054;
+    --accent-gomovies: #f7a81b;
+    --text: #ffffff;
+    --transition: 0.3s ease;
+}
+
+body { 
+    font-family: 'Lato', sans-serif; 
+    background: var(--bg); 
+    color: var(--text); 
+    margin: 0; 
+    overflow-x: hidden; 
+}
+
+.hidden { display: none !important; }
+
+/* --- OVERLAY SETUP (Responsive) --- */
+.overlay { 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(0,0,0,0.98); 
+    z-index: 100; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px;
+}
+
+.setup-content { 
+    background: var(--card-bg); 
+    padding: 30px; 
+    border-radius: 16px; 
+    text-align: center; 
+    border: 1px solid #333; 
+    width: 100%;
+    max-width: 450px;
+}
+
+/* --- NAVIGATION --- */
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 15px 5%; 
+    align-items: center; 
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+nav h1 { font-size: 1.2rem; margin: 0; font-family: 'Cinzel'; }
+
+/* --- HERO & CONTENT --- */
+.hero { 
+    display: flex; 
+    justify-content: center; 
+    padding: 20px 5% 50px 5%; 
+}
+
+.film-container { 
+    display: flex; 
+    flex-direction: column; /* Mobile par défaut */
+    gap: 30px; 
+    align-items: center; 
+    max-width: 1100px; 
+    width: 100%;
+}
+
+.film-poster-area {
+    width: 100%;
+    max-width: 300px;
+    perspective: 1000px;
+}
+
+#film-poster { 
+    width: 100%; 
+    height: auto;
+    border-radius: 12px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    transition: var(--transition);
+}
+
+.film-details {
+    text-align: center; /* Centré sur mobile */
+    width: 100%;
+}
+
+/* --- TYPOGRAPHIE --- */
+.countdown { 
+    color: var(--accent-gomovies); 
+    font-family: 'Cinzel'; 
+    font-weight: bold; 
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+#film-title { 
+    font-family: 'Cinzel'; 
+    font-size: clamp(1.8rem, 8vw, 3rem); /* Taille fluide */
+    margin: 10px 0; 
+    line-height: 1.1;
+}
+
+.year { font-size: 1.2rem; color: #888; margin-bottom: 15px; }
+
+.plot { 
+    line-height: 1.6; 
+    color: #ccc; 
+    margin: 20px 0; 
+    font-size: 0.95rem;
+    text-align: justify;
+}
+
+/* --- BOUTONS --- */
+.action-buttons { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+    width: 100%;
+}
+
+.btn-streaming, .btn-letterboxd { 
+    padding: 16px; 
+    border-radius: 10px; 
+    border: none; 
+    font-weight: 700; 
+    cursor: pointer; 
+    font-size: 0.95rem; 
+    transition: var(--transition); 
+    text-transform: uppercase;
+}
+
+.btn-streaming:active, .btn-letterboxd:active { transform: scale(0.98); }
+
+/* --- MEDIA QUERIES (PC / Tablettes) --- */
+@media (min-width: 768px) {
+    .film-container { 
+        flex-direction: row; /* Aligné sur PC */
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+
+    .film-poster-area {
+        max-width: 350px;
+        position: sticky;
+        top: 100px;
+    }
+
+    .film-details {
+        text-align: left; /* Aligné à gauche sur PC */
+        flex: 1;
+    }
+
+    .action-buttons {
+        flex-direction: row; /* Boutons côte à côte sur PC */
+    }
+
+    .btn-streaming, .btn-letterboxd {
+        flex: 1;
+    }
+    
+    #film-poster:hover {
+        transform: rotateY(-5deg) scale(1.02);
+    }
+}
+
+/* --- CUSTOM INPUT FILE --- */
+.custom-file-upload { 
+    display: block; 
+    background: #222; 
+    padding: 15px; 
+    border: 2px dashed #444; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    margin: 20px 0;
+    transition: var(--transition);
+}
+
+.custom-file-upload:hover { border-color: var(--accent-letterboxd); color: var(--accent-letterboxd); }
+
+#start-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent-letterboxd);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#start-btn:disabled { background: #333; cursor: not-allowed; }
