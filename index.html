@@ -18,12 +18,21 @@
                 <input type="file" id="csv-upload" accept=".csv" style="display:none">
             </div>
             <div class="settings-zone">
-                <label>Fréquence :</label>
-                <select id="frequency-select">
-                    <option value="1">Toutes les 24 heures</option>
-                    <option value="2">Tous les 2 jours</option>
-                </select>
-            </div>
+    
+</div>
+
+<div class="settings-zone" style="margin-top:15px;">
+    <label>Jours de réception :</label>
+    <div id="days-selector" style="display: flex; justify-content: space-between; margin-top: 10px;">
+        <label><input type="checkbox" value="1"> L</label>
+        <label><input type="checkbox" value="2"> M</label>
+        <label><input type="checkbox" value="3"> M</label>
+        <label><input type="checkbox" value="4"> J</label>
+        <label><input type="checkbox" value="5"> V</label>
+        <label><input type="checkbox" value="6"> S</label>
+        <label><input type="checkbox" value="0"> D</label>
+    </div>
+</div>
             <button id="start-btn" disabled>Générer mon programme</button>
         </div>
     </div>
@@ -53,5 +62,7 @@
     </main>
 
     <script src="script.js"></script>
+
+    
 </body>
 </html>
