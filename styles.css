@@ -15,6 +15,10 @@ body {
     overflow-x: hidden; 
 }
 
+h1 {
+    color: red;
+}
+
 .hidden { display: none !important; }
 
 /* --- OVERLAY SETUP (Responsive) --- */
@@ -132,6 +136,14 @@ nav h1 { font-size: 1.2rem; margin: 0; font-family: 'Cinzel'; }
     font-size: 0.95rem; 
     transition: var(--transition); 
     text-transform: uppercase;
+    background-color: #454040;
+    color: #ccc;
+}
+
+.btn-streaming:hover, .btn-letterboxd:hover { 
+    
+    background-color: #611414;
+    color: #ccc;
 }
 
 .btn-streaming:active, .btn-letterboxd:active { transform: scale(0.98); }
